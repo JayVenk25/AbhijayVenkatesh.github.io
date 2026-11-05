@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Object Recyclability Detector | Abhijay Venkatesh</title>
+<meta name="description" content="Discovery Project feature: a Raspberry Pi that classifies objects as recyclable or not, with LED indicators and Telegram alerts.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>Abhijay Venkatesh</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="education.html">Education</a></li><li><a href="experience.html">Experience</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="goals.html">Career Goals</a></li><li><a href="resume.html">Resume</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="page-head"><h1>AI Object Recyclability Detector</h1><p class="lede">My ECE 1100 Discovery Project: a small device that looks at an item and tells me whether it belongs in the recycling bin.</p></div>
+<p><span class="status">In progress</span> <span class="muted">Final results will be added after the Discovery Project Showcase.</span></p>
+
+<h2>The problem</h2>
+<p>Sorting waste is harder than it looks. Many items are made of mixed or unfamiliar materials, and it is easy to drop something in the wrong bin without noticing, which can contaminate material that would otherwise be recycled. I wanted to see whether a small, low-cost device could remove the guesswork from that moment: hold an object up to a camera and get an answer in seconds.</p>
+<p>The project is a small platform that detects whether a specific object is recyclable. A camera captures the item, a pre-trained AI model identifies it, and the system reports the verdict in two ways: an LED on the device and a notification on my phone.</p>
+
+<h3>What “done” means</h3>
+<p>The project is complete when it can do all of the following:</p>
+<ul class="plain">
+<li>Detect an object placed in front of the camera.</li>
+<li>Use the pre-trained model to identify the object’s material.</li>
+<li>Classify the item as recyclable or not recyclable.</li>
+<li>Light the right LED: green for recyclable, red for not recyclable, and yellow for unsure.</li>
+<li>Send a notification that describes the item’s material, the model’s confidence, and whether the item is recyclable.</li>
+</ul>
+
+<h2>The process</h2>
+<h3>How the system works</h3>
+<p>A pushbutton starts each check. The Raspberry Pi takes a picture with the camera, runs it through the model, and decides which verdict to show. It then lights the matching LED and sends the details to a Telegram bot, which delivers them to my phone.</p>
+<figure><div class="scroll-x" tabindex="0" role="region" aria-label="Block diagram: pushbutton and camera feed a Raspberry Pi running the WasteWise model, which drives three LEDs and a Telegram bot"><img src="assets/img/system-diagram.svg" alt="Block diagram: pushbutton and camera feed a Raspberry Pi running the WasteWise model, which drives three LEDs and a Telegram bot" width="880" height="380"></div><figcaption>System diagram of the detector. Diagram created by Abhijay Venkatesh.</figcaption></figure>
+<h3>Why three LEDs</h3>
+<p>A yes-or-no answer would hide the most important case: the model not being sure. The yellow LED gives the system a way to admit uncertainty instead of guessing, which matters because a confident wrong answer is worse than asking for a second look.</p>
+<figure><div class="scroll-x" tabindex="0" role="region" aria-label="Three LED colors and their meanings: green recyclable, red not recyclable, yellow unsure"><img src="assets/img/led-states.svg" alt="Three LED colors and their meanings: green recyclable, red not recyclable, yellow unsure" width="880" height="230"></div><figcaption>What each LED color tells the user. Diagram created by Abhijay Venkatesh.</figcaption></figure>
+<h3>Parts and resources</h3>
+<p>The hardware is a Raspberry Pi with a microSD card and power supply, a USB or Pi webcam, a pushbutton, red, green, and yellow LEDs, a breadboard, wires, a physical platform, and a camera mount. I’m borrowing the Pi and camera from Georgia Tech’s IPaT Lending Library and getting the LEDs, button, breadboard, wires, and camera mount from The Hive.</p>
+<p>On the software side, I’m using the <a href="https://huggingface.co/SriramRokkam/wastewise-garbagecls">WasteWise pre-trained waste-classification model</a> on Hugging Face, the <a href="https://core.telegram.org/bots/api">Telegram Bot API documentation</a>, and the <a href="https://gpiozero.readthedocs.io/en/v1.6.0/recipes.html">GPIO Zero button and LED recipes</a>.</p>
+
+<h3>Timeline</h3>
+<p>I broke the work into milestones that each end with something I can test: first the hardware pieces on their own, then the model, then the LEDs, and finally the phone notifications and the combined system.</p>
+<figure><div class="scroll-x" tabindex="0" role="region" aria-label="Timeline with six milestones from October 5 to November 5"><img src="assets/img/project-timeline.svg" alt="Timeline with six milestones from October 5 to November 5" width="960" height="240"></div><figcaption>Project timeline. Diagram created by Abhijay Venkatesh.</figcaption></figure>
+<h3>Skills I’m building</h3>
+<p>This project gives me hands-on practice in GPIO programming, working with a Raspberry Pi, digital system design, wiring circuits on a breadboard, and computer vision and AI detection. It is my first project that connects a trained model to physical hardware, which is the same software-and-silicon pairing I’m pursuing in my threads.</p>
+
+<h2>Photos of the build</h2>
+<!-- TODO: add at least one photo or video of the project taken by you, for example assets/img/build-photo.jpg -->
+<div class="placeholder wide" role="img" aria-label="Space reserved for a photo of the finished build">Photo of the build to add</div>
+
+<h2>The outcome</h2>
+<!-- TODO: add results, what worked, what did not, the final demo, and what you would do next, after the Showcase. -->
+<p class="muted">Results, a demo video, and lessons learned will be added here.</p>
+
+</div></main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Abhijay Venkatesh. Computer Engineering, Georgia Institute of Technology.</span><a href="contact.html">Contact me</a></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
