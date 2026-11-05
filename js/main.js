@@ -10,14 +10,14 @@
   var panel = document.querySelector("[data-indicator]");
   if (!panel) return;
   var samples = [
-    { item: "Aluminum soda can", material: "Metal", conf: "0.97", verdict: "Recyclable", led: "g" },
-    { item: "Chip bag", material: "Plastic film", conf: "0.88", verdict: "Not recyclable", led: "r" },
-    { item: "Crumpled receipt", material: "Uncertain", conf: "0.41", verdict: "Unsure", led: "y" }
+    { item: "Aluminum soda can", verdict: "Recyclable", led: "g" },
+    { item: "Chip bag", verdict: "Not recyclable", led: "r" },
+    { item: "Crumpled receipt", verdict: "Unsure", led: "y" }
   ];
   var i = 0;
   function show(n) {
     var s = samples[n];
-    ["item", "material", "conf", "verdict"].forEach(function (k) {
+    ["item", "verdict"].forEach(function (k) {
       panel.querySelector('[data-f="' + k + '"]').textContent = s[k];
     });
     ["g", "r", "y"].forEach(function (c) {
