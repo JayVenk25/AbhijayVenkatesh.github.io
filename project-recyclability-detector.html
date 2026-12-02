@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Object Recyclability Detector | Abhijay Venkatesh</title>
-<meta name="description" content="Completed ECE 1100 Discovery Project: an autonomous Raspberry Pi 3B vision system with an IR proximity sensor, WasteWise ONNX model, and ntfy mobile alerts.">
+<meta name="description" content="ECE 1100 Discovery Project: a Raspberry Pi system that checks if an object is recyclable and sends the result to a phone.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,59 +22,54 @@
 <main id="main"><div class="wrap">
 <div class="page-head">
 <h1>AI Object Recyclability Detector</h1>
-<p class="lede">ECE 1100 Discovery Project: an autonomous edge-AI system on a Raspberry Pi 3 Model B that detects items via infrared proximity sensing, classifies waste material locally, and sends instant sorting guidance to my phone.</p>
+<p class="lede">ECE 1100 Discovery Project: a Raspberry Pi setup that detects an item, identifies its material, and sends recycling instructions to my phone.</p>
 </div>
 <p><span class="status completed">Completed</span> <span class="muted">Fall 2026 &middot; Georgia Tech ECE 1100 Discovery Practicum</span></p>
 
 <h2>Project Overview</h2>
-<p>Everyday waste sorting is full of small moments of hesitation: is a coated paper cup recyclable, does a crumpled sheet belong in paper or landfill, and how should specialty items like batteries be handled? When recyclables are mixed with non-recyclable items—a problem known as wish-cycling—entire batches of otherwise recoverable material can become contaminated and sent to landfills. For my Fall 2026 ECE 1100 Discovery Project at Georgia Tech, I designed and built an autonomous tabletop <strong>AI Object Recyclability Detector</strong> that removes that guesswork in a few seconds without requiring any cloud inference server.</p>
-<p>The finished system pairs embedded hardware with lightweight edge computer vision. An <strong>FC-51 infrared obstacle-avoidance sensor</strong> wired through a breadboard to <strong>GPIO 17</strong> on a <strong>Raspberry Pi 3 Model B</strong> continuously monitors a sorting mat. The moment an object is placed in front of the sensor, a Python control loop triggers a <strong>Logitech Brio 101 USB webcam</strong> via OpenCV, flushes initial frames so auto-exposure stabilizes, and captures a 640&times;480 image. That frame is resized to 224&times;224 RGB and passed directly into the pre-trained <strong>WasteWise ONNX vision model</strong> (<code>wastewise-yolo.onnx</code>) running locally on the Pi’s ARM CPU through ONNX Runtime.</p>
-<p>Rather than relying on single-color indicator lights, the system delivers rich, actionable feedback directly to a smartphone using <strong>ntfy</strong> push notifications. Within seconds of placing an item on the mat, my phone receives a notification displaying the top predicted material class across eight categories (battery, biological, cardboard, glass, metal, paper, plastic, and trash), the softmax confidence percentages for the top three candidate classes, specific disposal instructions, and the exact photo captured by the webcam. In live testing, the prototype reliably detected items on contact and classified test materials such as paper (95% confidence) and cardboard (89% confidence) with end-to-end mobile delivery.</p>
+<p>People often throw items into the wrong bin because it is not always clear what material something is made of. When trash gets mixed into recycling, it can ruin items that could have been recycled. For my Fall 2026 ECE 1100 Discovery Project, I built a small tabletop device that checks whether an everyday item is recyclable and tells the user how to dispose of it.</p>
+<p>The system uses a Raspberry Pi 3 Model B, an infrared distance sensor, and a Logitech Brio 101 USB webcam. When an object is placed on the mat in front of the sensor, the sensor detects it and tells the Raspberry Pi to take a picture with the webcam. A Python program on the Raspberry Pi then runs the picture through a pre-trained waste classification model called WasteWise. The model checks what the object is made of across eight categories: battery, biological, cardboard, glass, metal, paper, plastic, and trash.</p>
+<p>Once the model picks the most likely category, the Raspberry Pi sends a notification to my phone using the ntfy app. The alert shows the detected material, the top three confidence scores, a short tip on which bin to use, and the photo the webcam just took. In testing, the setup detected objects right when they were placed on the mat and correctly identified items like paper and cardboard with high confidence.</p>
 
-<h2>1. The Problem &amp; Discovery Project Idea</h2>
-<p>My starting pitch for the Discovery Project came from wanting to connect two worlds I care deeply about: artificial intelligence and physical hardware. Most student AI projects live entirely inside a laptop browser or cloud notebook, never interacting with sensors or real-world physical inputs. At the same time, recycling confusion on campus and in apartments is a practical problem that happens right at the trash or recycling bin, where nobody wants to stop and look up material guidelines.</p>
-<p>I pitched a compact, low-cost smart sorting assistant built around a Raspberry Pi: place an item in front of the device, let a local vision model identify what material it is made of, and immediately tell the user how to dispose of it properly. Defining success meant building a self-contained loop that could detect physical presence automatically, run neural-network inference locally on constrained hardware, and communicate clear, trustworthy results—including confidence scores—to the user.</p>
+<h2>1. Discovery Project Idea</h2>
+<p>My starting idea was to build a simple, low-cost tool that takes the guesswork out of recycling. I wanted to combine software and physical hardware in one project instead of writing code that only runs on a laptop screen. The goal was straightforward: hold or place an item in front of a camera, let a computer vision model identify the material on the Raspberry Pi itself, and send a clear answer to a phone within a few seconds.</p>
 
-<h2>2. The Process: Semester Progress</h2>
-<p>To keep the project manageable alongside my Fall 2026 coursework, I broke development into six incremental milestones, validating each hardware and software layer independently before integrating the full pipeline:</p>
-<figure><div class="scroll-x" tabindex="0" role="region" aria-label="Six-phase project progression from initial pitch and hardware wiring to ONNX inference, ntfy mobile alerts, and completed testing"><img src="assets/img/project-timeline.svg" alt="Six-phase project progression from initial pitch and hardware wiring to ONNX inference, ntfy mobile alerts, and completed testing" width="960" height="245"></div><figcaption>Incremental development milestones across Fall 2026.</figcaption></figure>
+<h2>2. Project Progress</h2>
+<p>I built the project step by step over the semester so I could test each part on its own before putting everything together:</p>
+<figure><div class="scroll-x" tabindex="0" role="region" aria-label="Six-phase project progression across Fall 2026"><img src="assets/img/project-timeline.svg" alt="Six-phase project progression across Fall 2026" width="960" height="245"></div><figcaption>Project milestones across Fall 2026.</figcaption></figure>
 <ul class="plain">
-<li><strong>Hardware Acquisition &amp; Headless Pi Setup:</strong> I borrowed the Raspberry Pi 3 Model B and Logitech Brio 101 webcam through Georgia Tech’s IPaT Lending Library, sourced the FC-51 infrared sensor, breadboard, and jumper wires, flashed Raspberry Pi OS (64-bit) onto a 64 GB microSD card, and configured headless SSH access with USB-to-Ethernet internet sharing from my MacBook Pro.</li>
-<li><strong>Proximity Sensing on GPIO 17:</strong> Using a breadboard power rail and male-to-female jumper wires, I connected the FC-51 IR sensor’s VCC, GND, and digital OUT pins to the Pi’s 3.3V, ground, and GPIO 17 pins, calibrated its onboard potentiometer for tabletop detection range, and verified instant edge triggers using Python’s <code>gpiozero</code> library.</li>
-<li><strong>USB Camera Integration:</strong> I verified UVC driver enumeration on <code>/dev/video0</code> and wrote an OpenCV capture routine at 640&times;480 resolution that discards initial frames before saving a snapshot, preventing dark or overexposed captures.</li>
-<li><strong>Edge Model Deployment:</strong> Rather than installing heavy training frameworks on a 1 GB RAM Raspberry Pi 3B, I deployed the pre-trained <code>Arihant0902/wastewise-garbage-cls</code> model in ONNX format using <code>onnxruntime</code> on the CPU, preprocessing frames into normalized <code>1&times;3&times;224&times;224</code> tensors and computing softmax probabilities across all eight waste classes.</li>
-<li><strong>System Integration &amp; Mobile Notifications:</strong> Finally, I combined sensor polling, webcam capture, ONNX inference, cooldown debouncing, and HTTP <code>PUT</code> uploads to <code>ntfy.sh</code> into a single resilient Python service (<code>recycle_detector.py</code>).</li>
+<li><strong>Gathering Parts and Setting Up the Pi:</strong> I bought the Logitech Brio 101 webcam and a microSD card, and I used a Raspberry Pi 3 Model B, breadboard, infrared sensor, and jumper wires that I already had at home. I installed Raspberry Pi OS on the card and connected to the Pi from my laptop.</li>
+<li><strong>Wiring the Sensor:</strong> I wired the infrared sensor to the Raspberry Pi through a breadboard and adjusted its range so it only triggers when an item is placed on the sorting mat.</li>
+<li><strong>Adding the Webcam and Model:</strong> I connected the USB webcam to take photos when triggered and loaded the WasteWise waste classification model onto the Raspberry Pi so it could identify materials locally.</li>
+<li><strong>Sending Phone Notifications:</strong> I connected the Python script to ntfy so every scan sends the result, disposal tip, and photo straight to my phone.</li>
 </ul>
 
-<figure><div class="scroll-x" tabindex="0" role="region" aria-label="System block diagram showing FC-51 IR sensor and Logitech Brio 101 webcam feeding Raspberry Pi 3 Model B with WasteWise ONNX model and ntfy push alerts"><img src="assets/img/system-diagram.svg" alt="System block diagram showing FC-51 IR sensor and Logitech Brio 101 webcam feeding Raspberry Pi 3 Model B with WasteWise ONNX model and ntfy push alerts" width="920" height="340"></div><figcaption>End-to-end hardware and software architecture of the completed detector.</figcaption></figure>
+<figure><div class="scroll-x" tabindex="0" role="region" aria-label="System diagram showing infrared sensor and webcam connected to Raspberry Pi running WasteWise and sending ntfy alerts"><img src="assets/img/system-diagram.svg" alt="System diagram showing infrared sensor and webcam connected to Raspberry Pi running WasteWise and sending ntfy alerts" width="920" height="340"></div><figcaption>How the parts connect from detection to phone alert.</figcaption></figure>
 
-<h2>3. Project Successes &amp; Failures</h2>
-<p>Building an embedded vision system surfaced several real engineering roadblocks that reshaped my final design—and led to much better results than my initial prototype plan:</p>
+<h2>3. Project Successes and Failures</h2>
 <ul class="plain">
-<li><strong>Pivoting from LEDs to Rich Mobile Alerts (Design Evolution):</strong> My original proposal planned to output verdicts using three discrete LEDs (green, red, and yellow). As I built the system, I realized simple indicator lights could not tell a user <em>what</em> material the model saw, how confident it was, or what special handling an item needed (such as battery drop-off vs. flattening cardboard). Replacing LEDs with <code>ntfy</code> push notifications simplified the breadboard circuitry while delivering the actual camera snapshot, top-3 class probabilities, and tailored disposal advice directly to my phone.</li>
-<li><strong>Headless Networking &amp; Package Dependencies:</strong> Running a Raspberry Pi 3B without a dedicated monitor or campus Wi-Fi captive-portal login required setting up Internet Sharing over Ethernet from my MacBook Pro and resolving Debian system-package conflicts (<code>--break-system-packages</code> and <code>python3-opencv</code>) so OpenCV, <code>onnxruntime</code>, and <code>huggingface_hub</code> ran smoothly in 1 GB of RAM.</li>
-<li><strong>Lighting, Glare, and Transparent Materials (Key Limitation):</strong> Because the Logitech Brio 101 does not have a built-in flash, indoor lighting strongly affects predictions. During testing, opaque matte items like paper (95% confidence) and cardboard (89% confidence) classified accurately, whereas clear plastic water bottles sometimes reflected room light or let background surfaces show through, causing the model to confuse clear plastic with paper or cardboard. Adding frame warm-up reads, softmax top-3 reporting, and consistent side lighting improved visibility and made uncertainty transparent to the user.</li>
+<li><strong>Switching From LEDs to Phone Alerts:</strong> At first, I planned to use three colored LEDs to show if an item was recyclable or not. I realized colored lights could not tell the user what material was detected or what to do with special items like batteries. Switching to phone notifications made the wiring simpler and gave much clearer feedback, including the photo and confidence scores.</li>
+<li><strong>Setup and Library Issues:</strong> Setting up the Raspberry Pi without an external monitor and getting OpenCV and the model libraries to run smoothly on 1 GB of memory took extra troubleshooting, but once configured, the script ran reliably.</li>
+<li><strong>Lighting and Clear Plastic:</strong> The webcam does not have a flash, so room lighting matters. Matte items like paper and cardboard worked well, while clear plastic water bottles sometimes reflected room light and were misread as paper or cardboard.</li>
 </ul>
 
-<h2>4. Build Photos &amp; Live Demo</h2>
-<p>Below are photos of my physical hardware setup, breadboard wiring, and live mobile classification alerts received during testing:</p>
-
+<h2>4. Build Photos and Demo</h2>
 <div class="gallery-grid">
 <figure>
-<img src="assets/img/setup-overview.jpg" alt="Top-down view of the complete AI Object Recyclability Detector setup showing the MacBook Pro SSH terminal, Raspberry Pi 3B, breadboard, FC-51 IR sensor on a cork mat, and Logitech Brio 101 webcam">
-<figcaption>Complete tabletop setup: Raspberry Pi 3B, breadboard, FC-51 IR sensor on the sorting mat, Logitech Brio 101 webcam, and SSH host.</figcaption>
+<img src="assets/img/setup-overview.jpg" alt="Top view of the full setup with laptop, Raspberry Pi 3B, breadboard, infrared sensor on cork mat, and Logitech Brio webcam">
+<figcaption>Full tabletop setup with the Raspberry Pi, breadboard, infrared sensor on the mat, and webcam.</figcaption>
 </figure>
 <figure>
-<img src="assets/img/pi-breadboard-wiring.jpg" alt="Close-up overhead view of the Raspberry Pi 3 Model B in a red-and-white case wired via jumper cables to a mini breadboard and the FC-51 infrared sensor">
-<figcaption>Close-up of the Raspberry Pi 3 Model B GPIO wiring and breadboard power/signal connections to the FC-51 IR sensor.</figcaption>
+<img src="assets/img/pi-breadboard-wiring.jpg" alt="Close-up view of the Raspberry Pi 3B wired to the breadboard and infrared sensor">
+<figcaption>Close-up of the Raspberry Pi wiring and breadboard connections to the sensor.</figcaption>
 </figure>
 <figure>
-<img src="assets/img/setup-demo.jpg" alt="Side angle of the active prototype running the Python detection loop in Terminal while monitoring the cork sorting pad">
-<figcaption>Live testing session with <code>recycle_detector.py</code> running over SSH and monitoring the sorting mat in real time.</figcaption>
+<img src="assets/img/setup-demo.jpg" alt="Side view of the setup running the detection program in the terminal">
+<figcaption>Running the detection script during testing.</figcaption>
 </figure>
 <figure class="contain">
-<img src="assets/img/ntfy-mobile-alert.jpg" alt="Smartphone screenshot of the ntfy app showing push notifications for Detected: PAPER (0.95) with captured photo and Detected: CARDBOARD (0.89) with recycling tips">
-<figcaption>Real-time mobile push notifications in the <code>ntfy</code> app showing material classification, top-3 confidence scores, disposal tip, and captured photo.</figcaption>
+<img src="assets/img/ntfy-mobile-alert.jpg" alt="Phone screenshot showing ntfy alerts for detected paper and cardboard with confidence scores and recycling tips">
+<figcaption>Notifications received on my phone showing the detected item, confidence scores, tip, and photo.</figcaption>
 </figure>
 </div>
 
@@ -84,21 +79,19 @@
   <source src="assets/video/demo.mp4" type="video/mp4">
   Your browser does not support the HTML5 video tag. Place your demo video at <code>assets/video/demo.mp4</code>.
 </video>
-<p class="muted" style="margin:.6rem 0 0;font-size:.95rem">Live demonstration of placing an item in front of the FC-51 IR sensor, triggering webcam capture and WasteWise ONNX inference, and receiving the classification alert on mobile.</p>
+<p class="muted" style="margin:.6rem 0 0;font-size:.95rem">Demo video showing an item placed in front of the sensor and the notification arriving on my phone.</p>
 </div>
 
 <h2>5. ECE Skills Gained</h2>
-<p>Completing this Discovery Project gave me practical, hands-on Electrical and Computer Engineering skills across the full hardware-software boundary:</p>
 <ul class="plain">
-<li><strong>Embedded Linux &amp; Headless Systems Administration:</strong> Configuring Raspberry Pi OS 64-bit, managing USB Video Class (UVC) device nodes (<code>/dev/video0</code>), debugging kernel logs (<code>dmesg</code>, <code>v4l2-ctl</code>), and operating a headless embedded board over SSH and bridged Ethernet.</li>
-<li><strong>Sensor Interfacing &amp; Digital I/O:</strong> Wiring active-low infrared proximity hardware on a breadboard, managing 3.3V logic levels on the 40-pin Raspberry Pi GPIO header, tuning analog comparator sensitivity, and writing event-driven interrupt/polling loops with <code>gpiozero</code>.</li>
-<li><strong>Edge AI &amp; Model Optimization:</strong> Deploying a convolutional neural network on resource-constrained ARM hardware using ONNX Runtime, writing NumPy/PIL tensor preprocessing pipelines, and interpreting raw model logits with softmax probability calibration.</li>
-<li><strong>Full-Stack Systems Integration &amp; Networking:</strong> Connecting physical sensor events to computer vision capture and RESTful HTTP <code>PUT</code> file uploads so an embedded device communicates reliably with a mobile client.</li>
+<li><strong>Working With a Raspberry Pi:</strong> Setting up the operating system, connecting over my laptop, and running programs on a small single-board computer.</li>
+<li><strong>Sensor and Breadboard Wiring:</strong> Connecting an infrared sensor to GPIO pins using a breadboard and jumper wires, and reading sensor signals in Python.</li>
+<li><strong>Using Cameras and Vision Models on Hardware:</strong> Capturing photos from a USB webcam and running an image classification model directly on the Raspberry Pi.</li>
+<li><strong>Connecting Hardware to the Internet:</strong> Sending live data and images from a physical device to a mobile app over HTTP.</li>
 </ul>
 
-<h2>6. The Outcome &amp; Final Thoughts</h2>
-<p>By the end of the semester, I delivered a working, responsive hardware-software prototype that detects objects automatically, runs neural-network classification locally without cloud GPUs, and delivers photo-verified recycling guidance straight to a phone. Most importantly, this project reinforced my enthusiasm for my two Georgia Tech Computer Engineering threads—<strong>Distributed Software &amp; System Design</strong> and <strong>Computing Hardware &amp; Emerging Architecture</strong>—because the hardest and most rewarding engineering happened right where physical sensors, operating-system drivers, and machine learning models meet.</p>
-<p>If I continue developing this system, my next steps are to build a 3D-printed enclosure with diffused overhead LED lighting to eliminate glare on clear plastics, fine-tune the WasteWise classifier on transparent water bottles and campus-specific packaging, and configure a <code>systemd</code> background service so the detector boots autonomously without an external laptop.</p>
+<h2>6. Final Thoughts</h2>
+<p>Overall, this project was a great way to connect software with real hardware. Seeing an object trigger a sensor, get analyzed on the Raspberry Pi, and show up on my phone in a few seconds made the engineering concepts from class feel concrete. It also confirmed my interest in my two Georgia Tech threads, Distributed Software and System Design and Computing Hardware and Emerging Architecture, because I enjoyed working on both the physical setup and the software side. If I keep working on this project, I would add a small enclosure with steady lighting so clear plastics are easier to classify.</p>
 
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Abhijay Venkatesh. Computer Engineering, Georgia Institute of Technology.</span><a href="contact.html">Contact me</a></div></footer>
