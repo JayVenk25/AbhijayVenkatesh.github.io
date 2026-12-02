@@ -1,5 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="t d">
-<title id="t">Discovery Project timeline from October 5 to November 5</title>
-<desc id="d">Six milestones: collect parts, test hardware, install the model, classify and drive LEDs, combine into one system, final testing.</desc>
-<rect width="960" height="240" fill="#FFFFFF"/>
-<line x1="80" y1="100" x2="880" y2="100" stroke="#12202B" stroke-width="4"/><g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#12202B" text-anchor="middle"><circle cx="80" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="80" y="62" font-size="20" font-weight="700">10/5</text><text x="80" y="148" font-size="16">Collect</text><text x="80" y="170" font-size="16">parts</text><circle cx="240" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="240" y="62" font-size="20" font-weight="700">10/10</text><text x="240" y="148" font-size="16">Test camera,</text><text x="240" y="170" font-size="16">button, LEDs</text><circle cx="400" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="400" y="62" font-size="20" font-weight="700">10/18</text><text x="400" y="148" font-size="16">Install model,</text><text x="400" y="170" font-size="16">connect camera</text><circle cx="560" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="560" y="62" font-size="20" font-weight="700">10/25</text><text x="560" y="148" font-size="16">Classify and</text><text x="560" y="170" font-size="16">drive the LEDs</text><circle cx="720" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="720" y="62" font-size="20" font-weight="700">10/31</text><text x="720" y="148" font-size="16">Combine into</text><text x="720" y="170" font-size="16">one system</text><circle cx="880" cy="100" r="13" fill="#FFFFFF" stroke="#12202B" stroke-width="4"/><text x="880" y="62" font-size="20" font-weight="700">11/5</text><text x="880" y="148" font-size="16">Final testing,</text><text x="880" y="170" font-size="16">finalize</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 245" role="img" aria-labelledby="t d">
+<title id="t">Discovery Project progression across Fall 2026</title>
+<desc id="d">Six milestones: Scope &amp; pitch, Hardware &amp; IR wiring, USB camera &amp; OpenCV, WasteWise ONNX model, ntfy mobile alerts, End-to-end testing.</desc>
+<rect width="960" height="245" fill="#FFFFFF"/>
+<line x1="80" y1="100" x2="880" y2="100" stroke="#0E7A40" stroke-width="4"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#12202B" text-anchor="middle">
+<circle cx="80" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="80" y="60" font-size="17" font-weight="700">Phase 1</text>
+<text x="80" y="146" font-size="15" font-weight="600">Scope &amp; Pitch</text>
+<text x="80" y="168" font-size="14" fill="#4D5F6B">Define problem &amp;</text>
+<text x="80" y="187" font-size="14" fill="#4D5F6B">gather Pi 3B kit</text>
+
+<circle cx="240" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="240" y="60" font-size="17" font-weight="700">Phase 2</text>
+<text x="240" y="146" font-size="15" font-weight="600">IR Sensor Setup</text>
+<text x="240" y="168" font-size="14" fill="#4D5F6B">FC-51 breadboard</text>
+<text x="240" y="187" font-size="14" fill="#4D5F6B">&amp; GPIO 17 trigger</text>
+
+<circle cx="400" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="400" y="60" font-size="17" font-weight="700">Phase 3</text>
+<text x="400" y="146" font-size="15" font-weight="600">Webcam Capture</text>
+<text x="400" y="168" font-size="14" fill="#4D5F6B">Brio 101 UVC &amp;</text>
+<text x="400" y="187" font-size="14" fill="#4D5F6B">OpenCV warm-up</text>
+
+<circle cx="560" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="560" y="60" font-size="17" font-weight="700">Phase 4</text>
+<text x="560" y="146" font-size="15" font-weight="600">ONNX Inference</text>
+<text x="560" y="168" font-size="14" fill="#4D5F6B">WasteWise model</text>
+<text x="560" y="187" font-size="14" fill="#4D5F6B">&amp; softmax scores</text>
+
+<circle cx="720" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="720" y="60" font-size="17" font-weight="700">Phase 5</text>
+<text x="720" y="146" font-size="15" font-weight="600">Mobile Alerts</text>
+<text x="720" y="168" font-size="14" fill="#4D5F6B">ntfy push alerts</text>
+<text x="720" y="187" font-size="14" fill="#4D5F6B">with photo &amp; tips</text>
+
+<circle cx="880" cy="100" r="13" fill="#0E7A40" stroke="#0E7A40" stroke-width="4"/>
+<text x="880" y="60" font-size="17" font-weight="700">Phase 6</text>
+<text x="880" y="146" font-size="15" font-weight="600">Completed</text>
+<text x="880" y="168" font-size="14" fill="#4D5F6B">Live item testing</text>
+<text x="880" y="187" font-size="14" fill="#4D5F6B">&amp; Showcase ready</text>
+</g></svg>

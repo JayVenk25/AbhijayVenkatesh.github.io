@@ -10,24 +10,25 @@
   var panel = document.querySelector("[data-indicator]");
   if (!panel) return;
   var samples = [
-    { item: "Aluminum soda can", verdict: "Recyclable", led: "g" },
-    { item: "Chip bag", verdict: "Not recyclable", led: "r" },
-    { item: "Crumpled receipt", verdict: "Unsure", led: "y" }
+    { item: "Paper sheet (95% confidence)", verdict: "Recycle — clean, dry paper bin" },
+    { item: "Corrugated cardboard (89% confidence)", verdict: "Recycle — flatten & keep dry" },
+    { item: "Aluminum beverage can (91% confidence)", verdict: "Recycle — rinse & place in metal bin" }
   ];
   var i = 0;
   function show(n) {
     var s = samples[n];
     ["item", "verdict"].forEach(function (k) {
-      panel.querySelector('[data-f="' + k + '"]').textContent = s[k];
-    });
-    ["g", "r", "y"].forEach(function (c) {
-      panel.querySelector(".panel-leds ." + c).classList.toggle("on", c === s.led);
+      var el = panel.querySelector('[data-f="' + k + '"]');
+      if (el) el.textContent = s[k];
     });
   }
-  panel.querySelector("[data-next]").addEventListener("click", function () {
-    i = (i + 1) % samples.length;
-    show(i);
-  });
+  var nextBtn = panel.querySelector("[data-next]");
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      i = (i + 1) % samples.length;
+      show(i);
+    });
+  }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) {
     setInterval(function () { i = (i + 1) % samples.length; show(i); }, 4000);
