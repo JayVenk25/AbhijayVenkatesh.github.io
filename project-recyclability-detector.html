@@ -22,35 +22,35 @@
 <main id="main"><div class="wrap">
 <div class="page-head">
 <h1>AI Object Recyclability Detector</h1>
-<p class="lede">ECE 1100 Discovery Project: a Raspberry Pi setup that detects an item, identifies its material, and sends recycling instructions to my phone.</p>
+<p class="lede">ECE 1100 Discovery Project for a Raspberry Pi setup that detects an item, identifies its material, and sends recycling instructions to my phone.</p>
 </div>
 <p><span class="status completed">Completed</span> <span class="muted">Fall 2026 &middot; Georgia Tech ECE 1100 Discovery Practicum</span></p>
 
 <h2>Project Overview</h2>
-<p>People often throw items into the wrong bin because it is not always clear what material something is made of. When trash gets mixed into recycling, it can ruin items that could have been recycled. For my Fall 2026 ECE 1100 Discovery Project, I built a small tabletop device that checks whether an everyday item is recyclable and tells the user how to dispose of it.</p>
-<p>The system uses a Raspberry Pi 3 Model B, an infrared distance sensor, and a Logitech Brio 101 USB webcam. When an object is placed on the mat in front of the sensor, the sensor detects it and tells the Raspberry Pi to take a picture with the webcam. A Python program on the Raspberry Pi then runs the picture through a pre-trained waste classification model called WasteWise. The model checks what the object is made of across eight categories: battery, biological, cardboard, glass, metal, paper, plastic, and trash.</p>
+<p>For my Fall 2026 ECE 1100 Discovery Project, I built a small tabletop device that checks whether an everyday item is recyclable and tells the user how to dispose of it. The purpose of the project is to help people quickly figure out which bin an item belongs in before throwing it away.</p>
+<p>The system uses a Raspberry Pi 3 Model B, an infrared distance sensor, and a Logitech Brio 101 USB webcam. When an object is placed on the mat in front of the sensor, the sensor detects it and tells the Raspberry Pi to take a picture with the webcam. A Python program on the Raspberry Pi then runs the picture through a pre-trained waste classification model called WasteWise. The model checks what the object is made of across eight categories, including battery, biological, cardboard, glass, metal, paper, plastic, and trash.</p>
 <p>Once the model picks the most likely category, the Raspberry Pi sends a notification to my phone using the ntfy app. The alert shows the detected material, the top three confidence scores, a short tip on which bin to use, and the photo the webcam just took. In testing, the setup detected objects right when they were placed on the mat and correctly identified items like paper and cardboard with high confidence.</p>
 
 <h2>1. Discovery Project Idea</h2>
-<p>My starting idea was to build a simple, low-cost tool that takes the guesswork out of recycling. I wanted to combine software and physical hardware in one project instead of writing code that only runs on a laptop screen. The goal was straightforward: hold or place an item in front of a camera, let a computer vision model identify the material on the Raspberry Pi itself, and send a clear answer to a phone within a few seconds.</p>
+<p>My starting idea was to build a simple, low-cost tool that helps individuals determine whether an object is recyclable and, if so, how to recycle it. I wanted to combine software and physical hardware in one project instead of writing code that only runs on a laptop screen. The goal was to place an item in front of a camera, let a computer vision model identify the material on the Raspberry Pi itself, and send a clear answer to a phone within a few seconds.</p>
 
 <h2>2. Project Progress</h2>
-<p>I built the project step by step over the semester so I could test each part on its own before putting everything together:</p>
+<p>I built the project step by step over the semester so I could test each part on its own before putting everything together.</p>
 <figure><div class="scroll-x" tabindex="0" role="region" aria-label="Six-phase project progression across Fall 2026"><img src="assets/img/project-timeline.svg" alt="Six-phase project progression across Fall 2026" width="960" height="245"></div><figcaption>Project milestones across Fall 2026.</figcaption></figure>
 <ul class="plain">
-<li><strong>Gathering Parts and Setting Up the Pi:</strong> I bought the Logitech Brio 101 webcam and a microSD card, and I used a Raspberry Pi 3 Model B, breadboard, infrared sensor, and jumper wires that I already had at home. I installed Raspberry Pi OS on the card and connected to the Pi from my laptop.</li>
-<li><strong>Wiring the Sensor:</strong> I wired the infrared sensor to the Raspberry Pi through a breadboard and adjusted its range so it only triggers when an item is placed on the sorting mat.</li>
-<li><strong>Adding the Webcam and Model:</strong> I connected the USB webcam to take photos when triggered and loaded the WasteWise waste classification model onto the Raspberry Pi so it could identify materials locally.</li>
-<li><strong>Sending Phone Notifications:</strong> I connected the Python script to ntfy so every scan sends the result, disposal tip, and photo straight to my phone.</li>
+<li><strong>Gathering parts and setting up the Pi.</strong> I bought the Logitech Brio 101 webcam and a microSD card, and I used a Raspberry Pi 3 Model B, breadboard, infrared sensor, and jumper wires that I already had at home. I installed Raspberry Pi OS on the card and connected to the Pi from my laptop.</li>
+<li><strong>Wiring the sensor.</strong> I wired the infrared sensor to the Raspberry Pi through a breadboard and adjusted its range so it only triggers when an item is placed on the sorting mat.</li>
+<li><strong>Adding the webcam and model.</strong> I connected the USB webcam to take photos when triggered and loaded the WasteWise waste classification model onto the Raspberry Pi so it could identify materials locally.</li>
+<li><strong>Sending phone notifications.</strong> I connected the Python script to ntfy so every scan sends the result, disposal tip, and photo straight to my phone.</li>
 </ul>
 
 <figure><div class="scroll-x" tabindex="0" role="region" aria-label="System diagram showing infrared sensor and webcam connected to Raspberry Pi running WasteWise and sending ntfy alerts"><img src="assets/img/system-diagram.svg" alt="System diagram showing infrared sensor and webcam connected to Raspberry Pi running WasteWise and sending ntfy alerts" width="920" height="340"></div><figcaption>How the parts connect from detection to phone alert.</figcaption></figure>
 
 <h2>3. Project Successes and Failures</h2>
 <ul class="plain">
-<li><strong>Switching From LEDs to Phone Alerts:</strong> At first, I planned to use three colored LEDs to show if an item was recyclable or not. I realized colored lights could not tell the user what material was detected or what to do with special items like batteries. Switching to phone notifications made the wiring simpler and gave much clearer feedback, including the photo and confidence scores.</li>
-<li><strong>Setup and Library Issues:</strong> Setting up the Raspberry Pi without an external monitor and getting OpenCV and the model libraries to run smoothly on 1 GB of memory took extra troubleshooting, but once configured, the script ran reliably.</li>
-<li><strong>Lighting and Clear Plastic:</strong> The webcam does not have a flash, so room lighting matters. Matte items like paper and cardboard worked well, while clear plastic water bottles sometimes reflected room light and were misread as paper or cardboard.</li>
+<li><strong>Switching from LEDs to phone alerts.</strong> At first, I planned to use three colored LEDs to show if an item was recyclable or not. I realized colored lights could not tell the user what material was detected or what to do with special items like batteries. Switching to phone notifications made the wiring simpler and gave much clearer feedback, including the photo and confidence scores.</li>
+<li><strong>Setup and library issues.</strong> Setting up the Raspberry Pi without an external monitor and getting OpenCV and the model libraries to run smoothly on 1 GB of memory took extra troubleshooting, but once configured, the script ran reliably.</li>
+<li><strong>Lighting and clear plastic.</strong> The webcam does not have a flash, so room lighting matters. Matte items like paper and cardboard worked well, while clear plastic water bottles sometimes reflected room light and were misread as paper or cardboard.</li>
 </ul>
 
 <h2>4. Build Photos and Demo</h2>
@@ -84,10 +84,10 @@
 
 <h2>5. ECE Skills Gained</h2>
 <ul class="plain">
-<li><strong>Working With a Raspberry Pi:</strong> Setting up the operating system, connecting over my laptop, and running programs on a small single-board computer.</li>
-<li><strong>Sensor and Breadboard Wiring:</strong> Connecting an infrared sensor to GPIO pins using a breadboard and jumper wires, and reading sensor signals in Python.</li>
-<li><strong>Using Cameras and Vision Models on Hardware:</strong> Capturing photos from a USB webcam and running an image classification model directly on the Raspberry Pi.</li>
-<li><strong>Connecting Hardware to the Internet:</strong> Sending live data and images from a physical device to a mobile app over HTTP.</li>
+<li><strong>Working with a Raspberry Pi.</strong> Setting up the operating system, connecting over my laptop, and running programs on a small single-board computer.</li>
+<li><strong>Sensor and breadboard wiring.</strong> Connecting an infrared sensor to GPIO pins using a breadboard and jumper wires, and reading sensor signals in Python.</li>
+<li><strong>Using cameras and vision models on hardware.</strong> Capturing photos from a USB webcam and running an image classification model directly on the Raspberry Pi.</li>
+<li><strong>Connecting hardware to the internet.</strong> Sending live data and images from a physical device to a mobile app over HTTP.</li>
 </ul>
 
 <h2>6. Final Thoughts</h2>
